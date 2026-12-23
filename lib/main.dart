@@ -48,7 +48,17 @@ class _SecondpageState extends State<Secondpage> {
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [Text(widget.label), Text(widget.label2)],
+          children: [
+            Text(widget.label),
+            Text(widget.label2),
+            MaterialButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: Text("Move to 1st Page"),
+              color: Colors.blueGrey,
+            ),
+          ],
         ),
       ),
     );
