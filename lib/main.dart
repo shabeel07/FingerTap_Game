@@ -4,7 +4,15 @@ void main() {
   runApp(MaterialApp(home: Mainapp()));
 }
 
-class Mainapp extends StatelessWidget {
+class Mainapp extends StatefulWidget {
+  @override
+  State<Mainapp> createState() => _MainappState();
+}
+
+class _MainappState extends State<Mainapp> {
+  double blueScale = 1.0;
+  double redScale = 1.0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -16,20 +24,38 @@ class Mainapp extends StatelessWidget {
             width: double.infinity,
 
             child: Center(
-              child: MaterialButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => gamepage()),
-                  );
-                },
-                height: 125,
-                minWidth: 125,
-                color: Colors.white,
-                shape: CircleBorder(),
-                child: Text(
-                  "Start",
-                  style: TextStyle(fontSize: 20, color: Colors.blueAccent),
+              child: AnimatedScale(
+                scale: blueScale,
+                duration: Duration(milliseconds: 150),
+
+                child: Container(
+                  decoration: BoxDecoration(
+                    boxShadow: [BoxShadow(spreadRadius: 3, blurRadius: 20)],
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+
+                  child: MaterialButton(
+                    onHighlightChanged: (pressed) {
+                      setState(() {
+                        blueScale = pressed ? 1.3 : 1.0;
+                      });
+                    },
+
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => gamepage()),
+                      );
+                    },
+                    height: 125,
+                    minWidth: 125,
+                    shape: CircleBorder(),
+                    child: Text(
+                      "Start",
+                      style: TextStyle(fontSize: 20, color: Colors.blueAccent),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -39,21 +65,41 @@ class Mainapp extends StatelessWidget {
             color: Colors.redAccent,
             height: MediaQuery.of(context).size.height / 2,
             width: double.infinity,
+
             child: Center(
-              child: MaterialButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => gamepage()),
-                  );
-                },
-                height: 125,
-                minWidth: 125,
-                color: Colors.white,
-                shape: CircleBorder(),
-                child: Text(
-                  "Start",
-                  style: TextStyle(fontSize: 20, color: Colors.redAccent),
+              child: AnimatedScale(
+                scale: redScale,
+                duration: Duration(milliseconds: 150),
+
+                child: Container(
+                  decoration: BoxDecoration(
+                    boxShadow: [BoxShadow(spreadRadius: 3, blurRadius: 20)],
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+
+                  child: MaterialButton(
+                    onHighlightChanged: (pressed) {
+                      setState(() {
+                        redScale = pressed ? 1.3 : 1.0;
+                      });
+                    },
+
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => gamepage()),
+                      );
+                    },
+                    height: 125,
+                    minWidth: 125,
+                    color: Colors.white,
+                    shape: CircleBorder(),
+                    child: Text(
+                      "Start",
+                      style: TextStyle(fontSize: 20, color: Colors.redAccent),
+                    ),
+                  ),
                 ),
               ),
             ),
